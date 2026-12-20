@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/
+flickr8k_raw/
+*.zip
+checkpoints/*.pth
+!checkpoints/.gitkeep

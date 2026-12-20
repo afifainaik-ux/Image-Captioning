@@ -1,0 +1,31 @@
+# Image Captioning
+
+This project is a PyTorch image captioning application using a ResNet-50 encoder and LSTM decoder trained on the Flickr8k dataset, paired with a local Streamlit interface.
+
+## Overview
+
+The model takes an image, extracts visual features with ResNet-50, and generates a natural-language caption token by token through an LSTM decoder. Training was run on a Google Colab T4 GPU with checkpoints synced via Google Drive, and inference runs locally in Streamlit.
+
+## Project Structure
+
+- `app.py` — Streamlit web app for uploading an image and viewing the generated caption.
+- `src/vocab.py` — Vocabulary builder and token mapping utilities.
+- `src/dataset.py` — Dataset and dataloader setup for Flickr8k images and captions.
+- `src/model.py` — ResNet-50 encoder and LSTM decoder architecture.
+- `src/train.py` — Training loop and checkpoint saving script.
+- `src/infer.py` — Caption generation and decoding logic.
+- `checkpoints/vocab.pkl` — Saved vocabulary file (2,982 tokens) used during training and inference.
+
+Model weights (`caption_model.pth`) are kept out of Git because of file size. Place the trained `caption_model.pth` file inside `checkpoints/` before running the app.
+
+## Dataset and Training
+
+- Dataset: Flickr8k (8,091 images with `captions.txt`).
+- Hardware: Google Colab T4 GPU.
+- Initial run: 5 epochs, with training loss dropping from 4.3123 to 3.1133.
+
+## How to Run Locally
+
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
